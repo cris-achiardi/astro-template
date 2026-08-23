@@ -45,14 +45,25 @@ pnpm dev            # dev server on :4321
 pnpm build          # static build to dist/
 pnpm check          # astro check — the only correctness gate; there are no tests
 pnpm format         # prettier --write .
-pnpm format:check   # what CI runs
+pnpm format:check   # check formatting without writing
 ```
 
-CI runs `format:check → check → build` on every push and pull request (`.github/workflows/ci.yml`).
-Run all three locally before pushing.
+CI runs `check → build` on every push and pull request (`.github/workflows/ci.yml`). Formatting is
+deliberately **not** gated — run `pnpm format` before pushing, but nothing fails if you forget.
 
 When starting the dev server, prefer background mode: `astro dev --background`, managed with
 `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
+## Who this is for
+
+Anyone who wants an Astro site scaffolded and running fast — not only this repository's author, and
+not only people who write code. That audience decides things:
+
+- **Do not add a gate that fires on anything other than breakage.** No formatting check in CI, no
+  `engine-strict`, no required style rules.
+  [ADR 0004](./docs/ADR/0004-nothing-blocks-a-first-run-except-a-broken-build.md)
+- **Do not raise the Node floor above Astro's own.** If Astro supports a version, so does this.
+- Prefer documenting a convention over enforcing it, and say plainly that it is unenforced.
 
 ## Two constraints that will look like mistakes
 

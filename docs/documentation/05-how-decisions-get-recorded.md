@@ -1,7 +1,7 @@
 # 5. How decisions get recorded
 
 `docs/ADR/` holds **Architecture Decision Records** — one file per decision, saying what was
-decided, what was true at the time, and what it cost. Two came with the template. The rest are
+decided, what was true at the time, and what it cost. Four came with the template. The rest are
 yours.
 
 ## Why bother
@@ -52,10 +52,10 @@ people not to read the folder.
 
 ## Superseding the ones you inherited
 
-The two records that came with the template describe decisions your site now owns. If you adopt
-Tailwind and use its Preflight instead of the vendored reset, that supersedes ADR 0001: write
-`0004-…`, set 0001's status to `Superseded by 0004`, and leave 0001's text alone. The old reasoning
-is the whole reason to keep the file.
+The four records that came with the template describe decisions your site now owns. If you adopt
+Tailwind and use its Preflight instead of the vendored reset, that supersedes ADR 0001: write a
+record with the next free number, set 0001's status to `Superseded by` it, and leave 0001's text
+alone. The old reasoning is the whole reason to keep the file.
 
 Full rules — the status ladder, what belongs in a record versus next to the code — are in
 [`docs/ADR/README.md`](../ADR/README.md).

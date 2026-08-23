@@ -2,7 +2,7 @@
 
 ```
 .claude/skills/adr/     the skill that writes decision records
-.github/workflows/      CI: format check, type check, build
+.github/workflows/      CI: type check and build — nothing else can redden it
 docs/ADR/               decisions, and why they were made
 docs/documentation/     these pages
 docs/research/          measurements that feed a decision (ships empty)

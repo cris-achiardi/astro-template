@@ -22,13 +22,13 @@ pnpm dev
 | `pnpm preview`      | Preview the build locally                |
 | `pnpm check`        | Type-check `.astro` and `.ts` files      |
 | `pnpm format`       | Format everything with Prettier          |
-| `pnpm format:check` | Verify formatting — what CI runs         |
+| `pnpm format:check` | Check formatting without writing         |
 
 ## What's in here
 
 ```
 .claude/skills/adr/        skill for writing decision records
-.github/workflows/ci.yml   format:check + check + build, on push and PR
+.github/workflows/ci.yml   type check + build, on push and PR
 docs/ADR/                  decisions, and what they cost
 docs/documentation/        how this template works, in plain language
 docs/research/             measurements that feed a decision (ships empty)
@@ -41,7 +41,9 @@ src/styles/global.css      imports the reset; put design tokens here
 FIRST-RUN.md               the checklist for a newly generated site
 ```
 
-Node version is pinned in `.nvmrc`, pnpm in `packageManager`.
+Runs on Node 22.12 or newer — `.nvmrc` names the recommended version, not a floor. Nothing refuses
+to install; CI only fails when the site is actually broken
+([ADR 0004](./docs/ADR/0004-nothing-blocks-a-first-run-except-a-broken-build.md)).
 
 ## After generating a site
 

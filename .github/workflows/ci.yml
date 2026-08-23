@@ -1,5 +1,9 @@
 name: CI
 
+# Runs only what tells you the site is broken: type errors and the build.
+# Formatting is `pnpm format`, locally — a red X for a missing newline helps nobody.
+# See docs/ADR/0004-nothing-blocks-a-first-run-except-a-broken-build.md
+
 on:
   push:
     branches: [main]
@@ -19,8 +23,6 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-
-      - run: pnpm format:check
 
       - run: pnpm check
 
