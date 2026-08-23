@@ -13,10 +13,11 @@ of being rewritten every time the details move.
 
 **Statuses:** `Draft` → `Proposed` → `Accepted` → (`Superseded by NNNN` | `Deprecated`)
 
-| #                                                        | Title                                                               | Status   |
-| -------------------------------------------------------- | ------------------------------------------------------------------- | -------- |
-| [0001](./0001-the-base-layer-is-a-vendored-css-reset.md) | The base layer is a vendored CSS reset, not browser defaults        | Accepted |
-| [0002](./0002-typescript-is-pinned-to-the-6-x-line.md)   | TypeScript is pinned to the 6.x line until `astro check` supports 7 | Accepted |
+| #                                                                  | Title                                                                     | Status   |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------- | -------- |
+| [0001](./0001-the-base-layer-is-a-vendored-css-reset.md)           | The base layer is a vendored CSS reset, not browser defaults              | Accepted |
+| [0002](./0002-typescript-is-pinned-to-the-6-x-line.md)             | TypeScript is pinned to the 6.x line until `astro check` supports 7       | Accepted |
+| [0003](./0003-absolute-url-metadata-requires-a-configured-site.md) | Metadata that needs an absolute URL is omitted until `site` is configured | Accepted |
 
 ## These records travel with the site you generate
 
@@ -27,7 +28,7 @@ worth stating, because neither is obvious:
   someone else's repo — 0001 is why your site has no browser default margins, and it is true of your
   site until you change it.
 - **Superseding an inherited record is normal.** A site that wants Tailwind's Preflight instead of
-  the vendored reset writes `0003-...` superseding 0001. That is the system working, not a violation
+  the vendored reset writes `0004-...` superseding 0001. That is the system working, not a violation
   of it. Continue the numbering from where the template left off; do not renumber.
 
 The immutability rule above applies from the moment a record is Accepted in a real site. In this

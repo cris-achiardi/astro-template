@@ -8,3 +8,11 @@
 	--font-sans: system-ui, sans-serif;
 }
 */
+
+/*
+	Uncomment once the palette below supports both schemes. It tells the browser to
+	render form controls, scrollbars and the default canvas in dark mode — which means
+	an unstyled page turns dark immediately, so it is left off until a site decides.
+
+	:root { color-scheme: light dark; }
+*/

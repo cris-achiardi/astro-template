@@ -54,7 +54,7 @@ people not to read the folder.
 
 The two records that came with the template describe decisions your site now owns. If you adopt
 Tailwind and use its Preflight instead of the vendored reset, that supersedes ADR 0001: write
-`0003-…`, set 0001's status to `Superseded by 0003`, and leave 0001's text alone. The old reasoning
+`0004-…`, set 0001's status to `Superseded by 0004`, and leave 0001's text alone. The old reasoning
 is the whole reason to keep the file.
 
 Full rules — the status ladder, what belongs in a record versus next to the code — are in

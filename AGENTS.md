@@ -33,8 +33,9 @@ docs/documentation/   plain-language explanation, written for a human starting a
 docs/research/        pre-decision: what is measurably true (ships empty)
 public/               served as-is at the URL of the filename
 src/layouts/          the HTML shell — the only route by which styles reach a page
-src/pages/            file-based routing, one file per route
+src/pages/            file-based routing, one file per route (index, 404)
 src/styles/           reset.css (vendored, site-owned) + global.css (the entry point)
+FIRST-RUN.md          the checklist a generated site works through, then deletes
 ```
 
 ## Commands
@@ -63,6 +64,10 @@ Both are decisions with records. Read the record before changing either.
 - **The CSS reset is a vendored file, not a dependency.** Do not replace it with `modern-normalize`
   or any package. It is meant to be edited in place.
   [ADR 0001](./docs/ADR/0001-the-base-layer-is-a-vendored-css-reset.md)
+
+- **`site` is commented out in `astro.config.mjs`.** `BaseLayout` omits canonical, `og:url` and
+  `og:image` while it is unset rather than guessing an origin. Do not set it to a placeholder.
+  [ADR 0003](./docs/ADR/0003-absolute-url-metadata-requires-a-configured-site.md)
 
 There is also no `vite` dependency and there should not be — Astro bundles Vite as its dev server
 and bundler. Vite options belong in the `vite:` key of `astro.config.mjs`.

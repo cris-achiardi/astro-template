@@ -29,10 +29,11 @@ because an explanation that refuses to restate anything is useless.
 So: **if one of these disagrees with what it links to, the thing it links to is right and this page
 is stale.** Say so and we'll fix it.
 
-| Topic                                  | The real spec                                                            |
-| -------------------------------------- | ------------------------------------------------------------------------ |
-| Why the reset is a file, not a package | [`docs/ADR/0001`](../ADR/0001-the-base-layer-is-a-vendored-css-reset.md) |
-| Why TypeScript is on 6.x               | [`docs/ADR/0002`](../ADR/0002-typescript-is-pinned-to-the-6-x-line.md)   |
-| How to record a new decision           | [`docs/ADR/README.md`](../ADR/README.md)                                 |
-| How to write up what you measured      | [`docs/research/README.md`](../research/README.md)                       |
-| Everything Astro does                  | https://docs.astro.build                                                 |
+| Topic                                           | The real spec                                                                      |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Why the reset is a file, not a package          | [`docs/ADR/0001`](../ADR/0001-the-base-layer-is-a-vendored-css-reset.md)           |
+| Why TypeScript is on 6.x                        | [`docs/ADR/0002`](../ADR/0002-typescript-is-pinned-to-the-6-x-line.md)             |
+| Why there are no canonical or `og:url` tags yet | [`docs/ADR/0003`](../ADR/0003-absolute-url-metadata-requires-a-configured-site.md) |
+| How to record a new decision                    | [`docs/ADR/README.md`](../ADR/README.md)                                           |
+| How to write up what you measured               | [`docs/research/README.md`](../research/README.md)                                 |
+| Everything Astro does                           | https://docs.astro.build                                                           |

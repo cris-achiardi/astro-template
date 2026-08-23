@@ -7,10 +7,11 @@ docs/ADR/               decisions, and why they were made
 docs/documentation/     these pages
 docs/research/          measurements that feed a decision (ships empty)
 public/                 files served as-is, at the URL of their filename
-src/layouts/            the HTML shell
-src/pages/              one file per route
+src/layouts/            the HTML shell, and every meta tag in it
+src/pages/              one file per route, including 404.astro
 src/styles/             the reset, and the entry point that imports it
-astro.config.mjs        integrations go here (empty by default)
+astro.config.mjs        `site` and integrations go here
+FIRST-RUN.md            what to change after generating a site — then delete it
 ```
 
 ## `src/pages/` is the router
@@ -39,6 +40,11 @@ So a page that renders through `BaseLayout` is styled, and **a page that writes 
 instead is not** — it will build green and look subtly wrong. Nothing checks this; it is the known
 soft spot in the design, named as such in
 [ADR 0001](../ADR/0001-the-base-layer-is-a-vendored-css-reset.md).
+
+## `src/pages/404.astro` is special
+
+Astro builds it to `404.html`, which Netlify, Vercel and Cloudflare Pages serve automatically for
+unmatched paths. There is no configuration; the filename is the whole mechanism.
 
 ## Where your own CSS goes
 

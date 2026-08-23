@@ -32,14 +32,21 @@ pnpm dev
 docs/ADR/                  decisions, and what they cost
 docs/documentation/        how this template works, in plain language
 docs/research/             measurements that feed a decision (ships empty)
-public/                    static assets served as-is
-src/layouts/BaseLayout.astro   html shell, takes `title` and optional `description`
+public/favicon.svg         neutral placeholder — replace it
+src/layouts/BaseLayout.astro   html shell: title, description, canonical, OG, Twitter card
 src/pages/index.astro      the only page
+src/pages/404.astro        built to 404.html, served automatically by static hosts
 src/styles/reset.css       Josh Comeau's reset, vendored — edit it freely
 src/styles/global.css      imports the reset; put design tokens here
+FIRST-RUN.md               the checklist for a newly generated site
 ```
 
 Node version is pinned in `.nvmrc`, pnpm in `packageManager`.
+
+## After generating a site
+
+Work through **[`FIRST-RUN.md`](./FIRST-RUN.md)** — nine items, starting with `site` in
+`astro.config.mjs`, which unblocks canonical links, `og:url` and `astro add sitemap`.
 
 ## Start here
 
@@ -53,6 +60,9 @@ Two things in this repo look like mistakes and are not:
   [ADR 0002](./docs/ADR/0002-typescript-is-pinned-to-the-6-x-line.md).
 - **The CSS reset is a file, not a dependency.** That is what makes it editable —
   [ADR 0001](./docs/ADR/0001-the-base-layer-is-a-vendored-css-reset.md).
+- **`site` ships commented out, so there is no canonical or `og:url` tag yet.** Guessing an origin
+  would ship tags that are wrong rather than absent —
+  [ADR 0003](./docs/ADR/0003-absolute-url-metadata-requires-a-configured-site.md).
 
 ## Adding things later
 
@@ -66,3 +76,7 @@ pnpm astro add sitemap
 ```
 
 Each installs its dependencies and wires itself into `astro.config.mjs`.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).

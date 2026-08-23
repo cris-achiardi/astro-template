@@ -26,7 +26,7 @@ see [Adding to it](./04-adding-to-it.md).
 
 ## The one thing to do first
 
-Open `src/styles/reset.css` and read it. It is about forty lines, it is the file that decides what
+Open `src/styles/reset.css` and read it. It is eighty-odd lines, it is the file that decides what
 your page looks like before you have written any CSS, and it is yours to edit. Most surprises during
 the first hour of a new site are explained by a rule in that file.
 

@@ -4,21 +4,38 @@ import '../styles/global.css';
 interface Props {
 	title: string;
 	description?: string;
+	/** Path to the social preview image, relative to the site root. */
+	image?: string;
+	lang?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image, lang = 'en' } = Astro.props;
+
+// `site` is unset in astro.config.mjs until a project sets it, and absolute URLs
+// cannot be built without it. Metadata that requires one is omitted rather than
+// guessed — see docs/ADR/0003-absolute-url-metadata-requires-a-configured-site.md
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const imageUrl = Astro.site && image ? new URL(image, Astro.site).href : undefined;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		{description && <meta name="description" content={description} />}
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
 		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		{canonical && <link rel="canonical" href={canonical} />}
+
+		<meta property="og:title" content={title} />
+		<meta property="og:type" content="website" />
+		{description && <meta property="og:description" content={description} />}
+		{canonical && <meta property="og:url" content={canonical} />}
+		{imageUrl && <meta property="og:image" content={imageUrl} />}
+		<meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	</head>
 	<body>
 		<slot />
