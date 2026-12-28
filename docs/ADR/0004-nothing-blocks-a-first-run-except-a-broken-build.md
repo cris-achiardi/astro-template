@@ -33,8 +33,9 @@ errors. The question is who pays for them and when.
 **A check earns a place in CI only if it fails when the site is broken. Everything else reports
 locally.**
 
-1. `engines` matches Astro's own floor — `>=22.12.0`, no stricter. If Astro supports a Node version,
-   so does this template.
+1. `engines` matches Astro's own floor — `>=22.23.4`, no stricter. If Astro supports a Node version,
+   so does this template. _(2026-12-28: was `>=22.12.0`. Astro raised its own floor, and the astro
+   release that fixes the published advisories requires the new one. The rule is unchanged.)_
 2. **No `engine-strict`.** A mismatched Node produces a warning, not a refusal. The failure that
    would follow is Astro's to report, in Astro's words.
 3. `.nvmrc` names the **recommended** version, not the minimum. It is what CI runs and what a

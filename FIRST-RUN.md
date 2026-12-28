@@ -8,7 +8,7 @@ pnpm install
 pnpm dev
 ```
 
-That works already — Node 22.12 or newer, nothing to configure. The site is at
+That works already — Node 22.23.4 or newer, nothing to configure. The site is at
 `http://localhost:4321`.
 
 ---

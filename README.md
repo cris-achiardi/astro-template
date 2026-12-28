@@ -41,7 +41,7 @@ src/styles/global.css      imports the reset; put design tokens here
 FIRST-RUN.md               the checklist for a newly generated site
 ```
 
-Runs on Node 22.12 or newer — `.nvmrc` names the recommended version, not a floor. Nothing refuses
+Runs on Node 22.23.4 or newer — `.nvmrc` names the recommended version, not a floor. Nothing refuses
 to install; CI only fails when the site is actually broken
 ([ADR 0004](./docs/ADR/0004-nothing-blocks-a-first-run-except-a-broken-build.md)).
 
